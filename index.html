@@ -1,0 +1,109 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="UTF-8">
+<title>Matrix Minds</title>
+<link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- INTRO -->
+<div id="intro">MATRIX MINDS</div>
+
+<!-- HEADER -->
+<header class="header">
+  <h2>Matrix Minds</h2>
+  <button class="theme-toggle" onclick="toggleTheme()">🌙 / ☀️</button>
+</header>
+
+<!-- HOME -->
+<section id="home">
+  <div class="menu">
+    <div class="card" onclick="openSec('op')">Operations</div>
+    <div class="card" onclick="openSec('forms')">Matrix Forms</div>
+    <div class="card" onclick="openSec('eq')">Linear Equations</div>
+    <div class="card" onclick="openSec('eigen')">Eigen & Cayley–Hamilton</div>
+  </div>
+</section>
+
+<!-- OPERATIONS -->
+<section id="op" class="section hidden">
+<h2>Matrix Operations</h2>
+A: r <input id="ra" value="2"> c <input id="ca" value="2">
+B: r <input id="rb" value="2"> c <input id="cb" value="2">
+<button onclick="createOp()">Create</button>
+
+<div class="flex">
+  <div><h3>A</h3><div id="opA" class="matrix"></div></div>
+  <div><h3>B</h3><div id="opB" class="matrix"></div></div>
+</div>
+
+<button onclick="add()">Add</button>
+<button onclick="sub()">Subtract</button>
+<button onclick="mul()">Multiply</button>
+
+<div id="opRes" class="result"></div>
+<button onclick="openSec('home')">Back</button>
+</section>
+
+<!-- FORMS -->
+<section id="forms" class="section hidden">
+<h2>Echelon & Gauss–Jordan</h2>
+Order
+<select id="fn">
+  <option>2</option>
+  <option>3</option>
+  <option>4</option>
+</select>
+<button onclick="createForms()">Create</button>
+
+<div id="fMat" class="matrix"></div>
+
+<button onclick="echelon()">Echelon</button>
+<button onclick="gauss()">Gauss–Jordan</button>
+<button onclick="rank()">Rank</button>
+
+<div id="fRes" class="result"></div>
+<div id="fSteps" class="steps"></div>
+
+<button onclick="openSec('home')">Back</button>
+</section>
+
+<!-- EQUATIONS -->
+<section id="eq" class="section hidden">
+<h2>Linear Equations (1–4)</h2>
+<select id="eqn">
+  <option>1</option><option>2</option><option>3</option><option>4</option>
+</select>
+<button onclick="createEq()">Create</button>
+
+<div id="eqMat" class="matrix"></div>
+<button onclick="solveEq()">Solve</button>
+<div id="eqRes" class="result"></div>
+
+<button onclick="openSec('home')">Back</button>
+</section>
+
+<!-- EIGEN -->
+<section id="eigen" class="section hidden">
+<h2>Eigen & Cayley–Hamilton</h2>
+<select id="esize">
+  <option value="2">2×2</option>
+  <option value="3">3×3</option>
+</select>
+<button onclick="createEigen()">Create</button>
+
+<div class="flex">
+  <div><h3>Matrix</h3><div id="eMat" class="matrix"></div></div>
+  <div><h3>Eigen Values</h3><div id="eRes" class="result math"></div></div>
+  <div><h3>Cayley–Hamilton</h3><div id="cRes" class="result math"></div></div>
+</div>
+
+<button onclick="eigen()">Compute</button>
+<button onclick="openSec('home')">Back</button>
+</section>
+
+<script src="script.js"></script>
+</body>
+</html>
